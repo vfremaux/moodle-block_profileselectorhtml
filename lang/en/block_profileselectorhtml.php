@@ -23,6 +23,10 @@
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+
 $string['profileselectorhtml:addinstance'] = 'Can add instance';
 $string['profileselectorhtml:myaddinstance'] = 'Can add instance to My page';
 $string['profileselectorhtml:editcontent'] = 'Can edit accessible content';
