@@ -17,7 +17,7 @@
 /**
  * Define all the backup steps that wll be used by the backup_page_module_block_task
  *
- * @package moodlecore
+ * @package block_profileselectorhtml
  * @subpackage backup-moodle2
  * @copyright 2003 onwards Eloy Lafuente (stronk7) {@link http://stronk7.com}
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -26,26 +26,29 @@
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 /**
  * Define the complete forum structure for backup, with file and id annotations
+ * @SuppressWarnings(PHPMD.LongClassName)
  */
 class backup_profileselectorhtml_block_structure_step extends backup_block_structure_step {
 
+    /**
+     * Define structure.
+     * @return mixed
+     */
     protected function define_structure() {
         global $DB;
 
         // Get the block.
-        $block = $DB->get_record('block_instances', array('id' => $this->task->get_blockid()));
-
-        // Extract configdata
-        $config = unserialize(base64_decode($block->configdata));
+        $block = $DB->get_record('block_instances', ['id' => $this->task->get_blockid()]);
 
         // Define each element separated.
 
         $rules = new backup_nested_element('profilerules');
-        $rule = new backup_nested_element('profilerule', array('id'), array('name', 'field1', 'op1', 'value1', 'field2', 'operation',
-                                                                            'op2', 'value2', 'text_match', 'course', 'blockid'));
+        $rule = new backup_nested_element('profilerule', ['id'], ['name', 'field1', 'op1', 'value1', 'field2', 'operation',
+                                                                            'op2', 'value2', 'text_match', 'course', 'blockid']);
 
         // Build the tree.
 
@@ -53,15 +56,12 @@ class backup_profileselectorhtml_block_structure_step extends backup_block_struc
 
         // Define sources.
 
-        $ruleinstances = $DB->get_records('block_profileselectorhtml_r', array('blockid' => $block->id));
+        $ruleinstances = $DB->get_records('block_profileselectorhtml_r', ['blockid' => $block->id]);
         $rule->set_source_array($ruleinstances);
 
         // ID Annotations (none).
 
         // Annotations (files).
-
-        $params = array('course' => $this->task->get_courseid(), 'blockid' => $this->task->get_blockid());
-        $rulerecs = $DB->get_records('block_profileselectorhtml_r', $params);
 
         $rule->annotate_files('block_profileselectorhtml', 'text_match', 'id'); // This file area has one itemid per rule.
         $rule->annotate_files('block_profileselectorhtml', 'text_nomatch', null); // This file area hasn't itemid.

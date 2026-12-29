@@ -15,8 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Init of the block_profileselectorhtml plugin.
+ *
  * @package   block_profileselectorhtml
- * @category  blocks
  * @author    Wafa Adham (admin@adham.ps)
  * @author    Valery Fremaux (valery.fremaux@gmail.com)
  * @copyright 2012 Valery Fremaux
@@ -41,10 +42,10 @@ require_login();
 
 $PAGE->set_context($coursecontext);
 
-$instance = $DB->get_record('block_instances', array('id' => $blockid));
+$instance = $DB->get_record('block_instances', ['id' => $blockid]);
 $block = block_instance('block_profileselectorhtml', $instance);
 
-$rules = $DB->get_records('block_profileselectorhtml_r', array('course' => $id, 'blockid' => $blockid));
+$rules = $DB->get_records('block_profileselectorhtml_r', ['course' => $id, 'blockid' => $blockid]);
 if (count($rules) > 0) {
     $rulescount = count($rules);
 } else {
@@ -70,7 +71,8 @@ if (count($rules) > 0) {
 
 echo '$(\'.btn_del\').click(function(){
 
-var delete_link = "'.$CFG->wwwroot.'/blocks/profileselectorhtml/delete.php?id='.$id.'&sesskey='.sesskey().'&bui_editid='.$blockid.'&delete=";
+var delete_link = "'.$CFG->wwwroot.'/blocks/profileselectorhtml/delete.php?id='.$id.'&sesskey='.sesskey()
+    .'&bui_editid='.$blockid.'&delete=";
 if(confirm(\''.get_string('confirm_delete', 'block_profileselectorhtml').'\')){
     var index = $(this).attr(\'rule\');
     var ruleid = $(\'input[name=ruleid_\'+index+\']\').val();

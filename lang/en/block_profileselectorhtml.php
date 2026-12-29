@@ -18,47 +18,44 @@
  * Version details.
  *
  * @package     block_profileselectorhtml
- * @category    blocks
  * @author      valery fremaux (valery.fremaux@gmail.com)
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @copyright 2012 Valery Fremaux
  */
 
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
-$string['profileselectorhtml:addinstance'] = 'Can add instance';
-$string['profileselectorhtml:myaddinstance'] = 'Can add instance to My page';
-$string['profileselectorhtml:editcontent'] = 'Can edit accessible content';
-
-// Privacy.
-$string['privacy:metadata'] = 'The Profile Selector HTML Block does not directly store any personal data about any user.';
-
-$string['blockname'] = 'HTML (on profile field selector)';
-$string['pluginname'] = 'HTML (on profile field selector)';
-$string['pluginname_help'] = 'Distributes content on base of values of some profile field.';
-$string['newhtmlblock'] = 'New Profile Selector Html Block';
-$string['leaveblanktohide'] = 'Leave blank to hide';
-$string['configtitle'] = 'Visible title of the block';
-$string['configprofilefield1'] = 'Profile field 1';
-$string['configprofilefield2'] = 'Profile field 2';
-$string['configprofilevalue1'] = 'Profile value 1';
-$string['configprofilevalue2'] = 'Profile value 2';
-$string['configprofileop'] = 'Operator';
-$string['minus'] = '(ignore)';
+$string['add_rule'] = 'Add new rule';
 $string['and'] = 'AND';
-$string['or'] = 'OR';
-$string['xor'] = 'OR (Excl)';
+$string['blockname'] = 'HTML (on profile field selector)';
+$string['configcontentforall'] = 'Block content for all users';
 $string['configcontentwhenmatch'] = 'Block content for matching users';
 $string['configcontentwhennomatch'] = 'Block content unmatching users';
-$string['configcontentforall'] = 'Block content for all users';
-$string['includejquery'] = 'Include JQuery';
 $string['configlockcontent'] = 'Lock content for non editing users';
-$string['includejquerycomment'] = 'This will include the JQuery library. (An Administrator should change this only.)';
+$string['configprofilefield1'] = 'Profile field 1';
+$string['configprofilefield2'] = 'Profile field 2';
+$string['configprofileop'] = 'Operator';
+$string['configprofilevalue1'] = 'Profile value 1';
+$string['configprofilevalue2'] = 'Profile value 2';
 $string['configrulename'] = 'Rule Name';
-$string['other_options'] = 'Other Options';
-$string['add_rule'] = 'Add new rule';
-$string['editcontent'] = 'Edit content';
-$string['delete'] = 'Delete Rule';
-$string['rule'] = 'Rule ';
+$string['configtitle'] = 'Visible title of the block';
 $string['confirm_delete'] = 'Are you sure you want to delete this rule?';
+$string['delete'] = 'Delete Rule';
+$string['editcontent'] = 'Edit content';
+$string['includejquery'] = 'Include JQuery';
+$string['includejquerycomment'] = 'This will include the JQuery library. (An Administrator should change this only.)';
+$string['leaveblanktohide'] = 'Leave blank to hide';
+$string['minus'] = '(ignore)';
+$string['newhtmlblock'] = 'New Profile Selector Html Block';
+$string['or'] = 'OR';
+$string['other_options'] = 'Other Options';
+$string['pluginname'] = 'HTML (on profile field selector)';
+$string['pluginname_help'] = 'Distributes content on base of values of some profile field.';
+$string['privacy:metadata'] = 'The Profile Selector HTML Block does not directly store any personal data about any user.';
+$string['profileselectorhtml:addinstance'] = 'Can add instance';
+$string['profileselectorhtml:editcontent'] = 'Can edit accessible content';
+$string['profileselectorhtml:myaddinstance'] = 'Can add instance to My page';
+$string['rule'] = 'Rule ';
+$string['xor'] = 'OR (Excl)';

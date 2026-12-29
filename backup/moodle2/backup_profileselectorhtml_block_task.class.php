@@ -15,7 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * @package moodlecore
+ * Backup profileselectorhtml block task of the block_profileselectorhtml plugin.
+ *
+ * @package block_profileselectorhtml
  * @subpackage backup-moodle2
  * @copyright 2003 onwards Eloy Lafuente (stronk7) {@link http://stronk7.com}
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -37,24 +39,43 @@ require_once('backup_profileselectorhtml_stepslib.php');
  */
 class backup_profileselectorhtml_block_task extends backup_block_task {
 
+    /**
+     * Define my settings.
+     */
     protected function define_my_settings() {
     }
 
+    /**
+     * Define my steps.
+     */
     protected function define_my_steps() {
         // Block has one structure step.
         $step = new backup_profileselectorhtml_block_structure_step('profileselectorhtml_structure', 'profileselectorhtml.xml');
         $this->add_step($step);
     }
 
+    /**
+     * Get fileareas.
+     * @return array
+     */
     public function get_fileareas() {
-        return array('text_nomatch', 'text_all', 'text_match');
+        return ['text_nomatch', 'text_all', 'text_match'];
     }
 
+    /**
+     * Get configdata encoded attributes.
+     * @return array
+     */
     public function get_configdata_encoded_attributes() {
-        return array('config_text_nomatch', 'config_text_all'); // We need to encode some attrs in configdata.
+        return ['config_text_nomatch', 'config_text_all']; // We need to encode some attrs in configdata.
     }
 
-    static public function encode_content_links($content) {
+    /**
+     * Encode content links.
+     * @param mixed $content
+     * @return mixed
+     */
+    public static function encode_content_links($content) {
         return $content; // No special encoding of links.
     }
 }

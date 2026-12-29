@@ -17,7 +17,7 @@
 /**
  * Define all the restore steps that wll be used by the restore_profileselectorhtml_block_task
  *
- * @package moodlecore
+ * @package block_profileselectorhtml
  * @subpackage backup-moodle2
  * @copyright 2003 onwards Eloy Lafuente (stronk7) {@link http://stronk7.com}
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -26,15 +26,21 @@
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 /**
  * Define the complete profileselectorhtml structure for restore
+ * @SuppressWarnings(PHPMD.LongClassName)
  */
 class restore_profileselectorhtml_block_structure_step extends restore_structure_step {
 
+    /**
+     * Define structure.
+     * @return mixed
+     */
     protected function define_structure() {
 
-        $paths = array();
+        $paths = [];
 
         $paths[] = new restore_path_element('block', '/block', true);
         $paths[] = new restore_path_element('rule', '/block/profilerules/profilerule');
@@ -42,8 +48,11 @@ class restore_profileselectorhtml_block_structure_step extends restore_structure
         return $paths;
     }
 
+    /**
+     * Process block.
+     * @param object $data
+     */
     public function process_block($data) {
-        global $DB;
 
         if (!empty($data['profilerules']['profilerule'])) {
             foreach ($data['profilerules']['profilerule'] as $rule) {
@@ -59,12 +68,11 @@ class restore_profileselectorhtml_block_structure_step extends restore_structure
         global $DB;
 
         $data  = (object) $data;
-        $oldid = $data->id;
 
         $data->course = $this->task->get_courseid();
         $data->blockid = $this->task->get_blockid();
 
-        $ruleid = $DB->insert_record('block_profileselectorhtml_r', $data);
+        $DB->insert_record('block_profileselectorhtml_r', $data);
     }
 
     /**

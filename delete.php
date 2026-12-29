@@ -15,8 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Delete of the block_profileselectorhtml plugin.
+ *
  * @package   block_profileselectorhtml
- * @category  blocks
  * @author    Wafa Adham (admin@adham.ps)
  * @author    Valery Fremaux (valery.fremaux@gmail.com)
  * @copyright 2012 Valery Fremaux
@@ -33,8 +34,8 @@ $deleteid = required_param('delete', PARAM_INT);
 $blockid = optional_param('bui_editid', null, PARAM_INT);
 $cid = optional_param('id', null, PARAM_INT);
 
-if (!$course = $DB->get_record('course', array('id' => $cid))) {
-    print_error('coursemisconf');
+if (!$course = $DB->get_record('course', ['id' => $cid])) {
+    throw new moodle_exception('coursemisconf');
 }
 
 // Security.
@@ -43,7 +44,7 @@ $blockcontext = context_block::instance($blockid);
 require_login($course);
 require_capability('block/profileselectorhtml:editcontent', $blockcontext);
 
-$DB->delete_records('block_profileselectorhtml_r', array('id' => $deleteid));
+$DB->delete_records('block_profileselectorhtml_r', ['id' => $deleteid]);
 
-redirect(new moodle_url('/course/view.php', array('id' => $cid, 'sesskey' => sesskey(), 'bui_editid' => $blockid)));
+redirect(new moodle_url('/course/view.php', ['id' => $cid, 'sesskey' => sesskey(), 'bui_editid' => $blockid]));
 

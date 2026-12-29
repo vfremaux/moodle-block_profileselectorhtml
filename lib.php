@@ -17,8 +17,7 @@
 /**
  * Form for editing HTML block instances.
  *
- * @package     block_profilespecifichtml
- * @category    blocks
+ * @package     block_profileselectorhtml
  * @copyright   2012 Valery Fremaux (valery.fremaux@gmail.com)
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -26,17 +25,27 @@
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 /**
  * This function is not implemented in this plugin, but is needed to mark
  * the vf documentation custom volume availability.
+ * @SuppressWarnings(PHPMD.UnusedFormalParameter)
  */
 function block_profileselectorhtml_supports_feature($feature) {
     assert(1);
 }
 
+/**
+ * Block profileselectorhtml pluginfile.
+ * @param object $course
+ * @param mixed $birecordorcm
+ * @param string $context
+ * @param mixed $filearea
+ * @param array $args
+ * @param mixed $forcedownload
+ */
 function block_profileselectorhtml_pluginfile($course, $birecordorcm, $context, $filearea, $args, $forcedownload) {
-    global $SCRIPT;
 
     if ($context->contextlevel != CONTEXT_BLOCK) {
         send_file_not_found();
@@ -44,7 +53,7 @@ function block_profileselectorhtml_pluginfile($course, $birecordorcm, $context, 
 
     require_course_login($course);
 
-    if (!in_array($filearea, array('text_match', 'text_nomatch', 'text_all'))) {
+    if (!in_array($filearea, ['text_match', 'text_nomatch', 'text_all'])) {
         send_file_not_found();
     }
 
@@ -90,28 +99,28 @@ function block_profileselectorhtml_pluginfile($course, $birecordorcm, $context, 
 function block_profileselectorhtml_global_db_replace($search, $replace) {
     global $DB;
 
-    $instances = $DB->get_recordset('block_instances', array('blockname' => 'profileselectorhtml'));
+    $instances = $DB->get_recordset('block_instances', ['blockname' => 'profileselectorhtml']);
     foreach ($instances as $instance) {
         // TODO: intentionally hardcoded until MDL-26800 is fixed.
-        $config = unserialize(base64_decode($instance->configdata));
+        $config = unserialize_object(base64_decode($instance->configdata));
         $commit = false;
-        if (isset($config->text_all) and is_string($config->text_all)) {
+        if (isset($config->text_all) && is_string($config->text_all)) {
             $commit = true;
             $config->text_all = str_replace($search, $replace, $config->text_all);
         }
 
-        if (isset($config->text_match) and is_string($config->text_match)) {
+        if (isset($config->text_match) && is_string($config->text_match)) {
             $commit = true;
             $config->text_match = str_replace($search, $replace, $config->text_match);
         }
 
-        if (isset($config->text_nomatch) and is_string($config->text_nomatch)) {
+        if (isset($config->text_nomatch) && is_string($config->text_nomatch)) {
             $commit = true;
             $config->text_nomatch = str_replace($search, $replace, $config->text_nomatch);
         }
 
         if ($commit) {
-            $DB->set_field('block_instances', 'configdata', base64_encode(serialize($config)), array('id' => $instance->id));
+            $DB->set_field('block_instances', 'configdata', base64_encode(serialize($config)), ['id' => $instance->id]);
         }
     }
     $instances->close();

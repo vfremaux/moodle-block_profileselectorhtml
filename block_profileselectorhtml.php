@@ -18,9 +18,9 @@
  * Version details.
  *
  * @package     block_profileselectorhtml
- * @category    blocks
  * @author      valery fremaux (valery.fremaux@gmail.com)
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @copyright 2012 Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -28,20 +28,35 @@ defined('MOODLE_INTERNAL') || die();
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 require_once($CFG->dirroot.'/blocks/profileselectorhtml/extralib/lib.php');
 require_once($CFG->dirroot.'/lib/filelib.php');
 
+/**
+ * Block profileselectorhtml class.
+ * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
+ */
 class block_profileselectorhtml extends block_base {
 
+    /**
+     * Standard initialization.
+     */
     public function init() {
         $this->title = get_string('blockname', 'block_profileselectorhtml');
     }
 
+    /**
+     * Where the block can be added.
+     * @return array
+     */
     public function applicable_formats() {
-        return array('all' => true);
+        return ['all' => true];
     }
 
+    /**
+     * Instance specialization.
+     */
     public function specialization() {
         if (isset($this->config->title)) {
             $this->title = format_string($this->config->title);
@@ -50,10 +65,18 @@ class block_profileselectorhtml extends block_base {
         }
     }
 
+    /**
+     * Tells if several instances are allowed on a page.
+     * @return bool
+     */
     public function instance_allow_multiple() {
         return true;
     }
 
+    /**
+     * Content is trusted.
+     * @return bool
+     */
     public function content_is_trusted() {
         global $SCRIPT;
 
@@ -77,8 +100,14 @@ class block_profileselectorhtml extends block_base {
         return true;
     }
 
+    /**
+     * Block content.
+     * @return mixed
+     * @SuppressWarnings(PHPMD.CyclomaticComplexity)
+     * @SuppressWarnings(PHPMD.NPathComplexity)
+     */
     public function get_content() {
-        global $USER, $DB, $COURSE, $CFG;
+        global $DB, $COURSE;
 
         if ($this->content !== null) {
             return $this->content;
@@ -113,7 +142,7 @@ class block_profileselectorhtml extends block_base {
         $this->content->text = !empty($this->config->text_all) ? format_text($this->config->text_all, FORMAT_HTML, $filteropt) : '';
 
         // Now we add the matching rules text.
-        $rules = $DB->get_records('block_profileselectorhtml_r', array('course' => $COURSE->id, 'blockid' => $this->instance->id));
+        $rules = $DB->get_records('block_profileselectorhtml_r', ['course' => $COURSE->id, 'blockid' => $this->instance->id]);
 
         if ($rules) {
             $res = false;
@@ -132,7 +161,7 @@ class block_profileselectorhtml extends block_base {
             if (((has_capability('moodle/course:manageactivities', $coursecontext)) ||
                     (has_capability('block/profileselectorhtml:editcontent', $blockcontext) &&
                             !@$this->config->lockcontent)) && $matchcount > 0) {
-                $params = array('sesskey' => sesskey(), 'id' => $this->instance->id, 'course' => $COURSE->id);
+                $params = ['sesskey' => sesskey(), 'id' => $this->instance->id, 'course' => $COURSE->id];
                 $editcontenturl = new moodle_url('/blocks/profileselectorhtml/edit.php', $params);
                 $this->content->footer = ' <a href="'.$editcontenturl.'">'.$streditcontent.'</a>';
             }
@@ -157,7 +186,7 @@ class block_profileselectorhtml extends block_base {
         $config = clone($data);
 
         // Delete all.
-        $DB->delete_records('block_profileselectorhtml_r', array('course' => $COURSE->id, 'blockid' => $this->instance->id));
+        $DB->delete_records('block_profileselectorhtml_r', ['course' => $COURSE->id, 'blockid' => $this->instance->id]);
 
         // Store the rules.
 
@@ -195,7 +224,7 @@ class block_profileselectorhtml extends block_base {
 
             $textmatch = 'text_match_'.$i;
             $rule->text_match = file_save_draft_area_files($data->{$textmatch}['itemid'], $this->context->id,
-                                                           'block_profileselectorhtml', 'text_match', $i, array('subdirs' => true),
+                                                           'block_profileselectorhtml', 'text_match', $i, ['subdirs' => true],
                                                            $data->{$textmatch}['text']);
 
             $rule->course = $COURSE->id;
@@ -206,12 +235,12 @@ class block_profileselectorhtml extends block_base {
 
         $config->text_all = file_save_draft_area_files($data->text_all['itemid'], $this->context->id,
                                                        'block_profileselectorhtml', 'text_all', 0,
-                                                       array('subdirs' => true), $data->text_all['text']);
+                                                       ['subdirs' => true], $data->text_all['text']);
         $config->format_text_all = (!isset($data->text_all['format'])) ? FORMAT_MOODLE : $data->text_all['format'];
 
         $config->text_nomatch = file_save_draft_area_files($data->text_nomatch['itemid'], $this->context->id,
                                                            'block_profileselectorhtml', 'text_nomatch', 0,
-                                                           array('subdirs' => true), $data->text_nomatch['text']);
+                                                           ['subdirs' => true], $data->text_nomatch['text']);
         $config->format_text_nomatch = (!isset($data->text_nomatch['format'])) ? FORMAT_MOODLE : $data->text_nomatch['format'];
 
         parent::instance_config_save($config, $nolongerused);
@@ -220,11 +249,22 @@ class block_profileselectorhtml extends block_base {
     /*
      * Hide the title bar when none set..
      */
+    /**
+     * Hide header.
+     * @return mixed
+     */
     public function hide_header() {
         return empty($this->config->title);
     }
 
 
+    /**
+     * Check rule match.
+     * @param mixed $rule
+     * @return mixed
+     * @SuppressWarnings(PHPMD.CyclomaticComplexity)
+     * @SuppressWarnings(PHPMD.NPathComplexity)
+     */
     public function check_rule_match($rule) {
         global $USER, $DB;
 
@@ -234,7 +274,7 @@ class block_profileselectorhtml extends block_base {
         }
         if (!empty($rule->field1)) {
             if (is_numeric($rule->field1) && $rule->field1 > 0) {
-                $uservalue = $DB->get_field('user_info_data', 'data', array('fieldid' => $rule->field1, 'userid' => $USER->id));
+                $uservalue = $DB->get_field('user_info_data', 'data', ['fieldid' => $rule->field1, 'userid' => $USER->id]);
             } else {
                 $stduserfield = $rule->field1;
                 $uservalue = $USER->$stduserfield;
@@ -242,12 +282,12 @@ class block_profileselectorhtml extends block_base {
         }
 
         if ($rule->op1 == '~=') {
-            $inputs = array();
+            $inputs = [];
             $inputs['pattern'] = $rule->value1;
             $inputs['value'] = $uservalue;
             $expr = 'preg_match(\'/\$pattern/\', \'\$value\')';
         } else {
-            $inputs = array();
+            $inputs = [];
             $inputs['value'] = $uservalue;
             $inputs['refvalue'] = $rule->value1;
             $expr = "\"\$value\" {$rule->op1} \"\$refvalue\"";
@@ -260,7 +300,7 @@ class block_profileselectorhtml extends block_base {
 
             if (!empty($rule->field2)) {
                 if (is_numeric($rule->field2) && $rule->field2 > 0) {
-                    $params = array('fieldid' => $rule->field2, 'userid' => $USER->id);
+                    $params = ['fieldid' => $rule->field2, 'userid' => $USER->id];
                     $uservalue = $DB->get_field('user_info_data', 'data', $params);
                 } else {
                     $stduserfield = $rule->field2;
@@ -269,12 +309,12 @@ class block_profileselectorhtml extends block_base {
             }
 
             if ($rule->op2 == '~=') {
-                $inputs = array();
+                $inputs = [];
                 $inputs['value'] = $uservalue;
                 $inputs['pattern'] = $rule->value2;
                 $expr = '(int) preg_match(\'/\$pattern/\', \'\$uservalue\')';
             } else {
-                $inputs = array();
+                $inputs = [];
                 $inputs['value'] = $uservalue;
                 $inputs['reference'] = $rule->value2;
                 $expr = "\"{\$uservalue}\" {$rule->op2} \"{\$reference}\"";
@@ -290,7 +330,7 @@ class block_profileselectorhtml extends block_base {
             }
 
             $finalexpr = "(bool) (\$res1 {$rule->op} \$res2)";
-            $inputs = array();
+            $inputs = [];
             $inputs['res1'] = $res1;
             $inputs['res2'] = $res2;
             block_profileselectorhtml_eval($finalexpr, $inputs, $res);

@@ -15,8 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Global settings of the block_profileselectorhtml plugin.
+ *
  * @package   block_profileselectorhtml
- * @category  blocks
  * @author    Wafa Adham (admin@adham.ps)
  * @author    Valery Fremaux (valery.fremaux@gmail.com)
  * @copyright 2012 Valery Fremaux

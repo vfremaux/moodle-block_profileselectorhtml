@@ -15,7 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * @package moodlecore
+ * Restore profileselectorhtml block task of the block_profileselectorhtml plugin.
+ *
+ * @package block_profileselectorhtml
  * @subpackage backup-moodle2
  * @copyright 2003 onwards Eloy Lafuente (stronk7) {@link http://stronk7.com}
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -26,6 +28,7 @@ defined('MOODLE_INTERNAL') || die();
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 require_once($CFG->dirroot.'/blocks/profileselectorhtml/backup/moodle2/restore_profileselectorhtml_stepslib.php');
 
@@ -37,30 +40,52 @@ require_once($CFG->dirroot.'/blocks/profileselectorhtml/backup/moodle2/restore_p
  */
 class restore_profileselectorhtml_block_task extends restore_block_task {
 
+    /**
+     * Define my settings.
+     */
     protected function define_my_settings() {
     }
 
+    /**
+     * Define my steps.
+     */
     protected function define_my_steps() {
         $step = new restore_profileselectorhtml_block_structure_step('profileselectorhtml_structure', 'profileselectorhtml.xml');
         $this->add_step($step);
     }
 
+    /**
+     * Get fileareas.
+     * @return array
+     */
     public function get_fileareas() {
-        return array('text_nomatch', 'text_all', 'text_match');
+        return ['text_nomatch', 'text_all', 'text_match'];
     }
 
+    /**
+     * Get configdata encoded attributes.
+     * @return array
+     */
     public function get_configdata_encoded_attributes() {
-        return array('text_nomatch', 'text_all'); // We need to encode some attrs in configdata.
+        return ['text_nomatch', 'text_all']; // We need to encode some attrs in configdata.
     }
 
-    static public function define_decode_contents() {
-        $contents = array();
+    /**
+     * Define decode contents.
+     * @return mixed
+     */
+    public static function define_decode_contents() {
+        $contents = [];
         $contents[] = new restore_profileselectorhtml_block_decode_content('block_instances', 'configdata');
         return $contents;
     }
 
-    static public function define_decode_rules() {
-        return array();
+    /**
+     * Define decode rules.
+     * @return array
+     */
+    public static function define_decode_rules() {
+        return [];
     }
 }
 
@@ -68,32 +93,47 @@ class restore_profileselectorhtml_block_task extends restore_block_task {
  * Specialised restore_decode_content provider that unserializes the configdata
  * field, to serve the configdata->text content to the restore_decode_processor
  * packaging it back to its serialized form after process
+ * @SuppressWarnings(PHPMD.LongClassName)
  */
 class restore_profileselectorhtml_block_decode_content extends restore_decode_content {
 
-    // Temp storage for unserialized configdata.
+    /** @var mixed Temp storage for unserialized configdata. */
     protected $configdata;
 
+    /**
+     * Get iterator.
+     * @return mixed
+     */
     protected function get_iterator() {
         global $DB;
 
-        // Build the SQL dynamically here
-        $fieldslist = 't.' . implode(', t.', $this->fields);
+        // Build the SQL dynamically here.
+        $fieldslist = 't.'.implode(', t.', $this->fields);
         $sql = "SELECT t.id, $fieldslist
-                  FROM {" . $this->tablename . "} t
+                  FROM {".$this->tablename."} t
                   JOIN {backup_ids_temp} b ON b.newitemid = t.id
                  WHERE b.backupid = ?
                    AND b.itemname = ?
                    AND t.blockname = 'html'";
-        $params = array($this->restoreid, $this->mapping);
+        $params = [$this->restoreid, $this->mapping];
         return ($DB->get_recordset_sql($sql, $params));
     }
 
+    /**
+     * Preprocess field.
+     * @param mixed $field
+     * @return mixed
+     */
     protected function preprocess_field($field) {
-        $this->configdata = unserialize(base64_decode($field));
+        $this->configdata = unserialize_object(base64_decode($field));
         return isset($this->configdata->text) ? $this->configdata->text : '';
     }
 
+    /**
+     * Postprocess field.
+     * @param mixed $field
+     * @return mixed
+     */
     protected function postprocess_field($field) {
         $this->configdata->text = $field;
         return base64_encode(serialize($this->configdata));

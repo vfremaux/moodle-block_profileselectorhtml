@@ -15,8 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Edit of the block_profileselectorhtml plugin.
+ *
  * @package   block_profileselectorhtml
- * @category  blocks
  * @author    Wafa Adham (admin@adham.ps)
  * @author    Valery Fremaux (valery.fremaux@gmail.com)
  * @copyright 2012 Valery Fremaux
@@ -42,12 +43,12 @@ $PAGE->requires->js('/blocks/profileselectorhtml/js/dhtmlx/dhtmlxAccordion/codeb
 $PAGE->requires->js('/blocks/profileselectorhtml/js/dhtmlx/dhtmlxAccordion/codebase/dhtmlxaccordion.js');
 $PAGE->requires->js('/blocks/profileselectorhtml/js/dhtmlx/dhtmlxAccordion/codebase/dhtmlxcontainer.js');
 
-if (!$instance = $DB->get_record('block_instances', array('id' => $id))) {
-    print_error('errorbadblockinstance', 'block_editablecontenthtml');
+if (!$instance = $DB->get_record('block_instances', ['id' => $id])) {
+    throw new moodle_exception('errorbadblockinstance', 'block_editablecontenthtml');
 }
 
-if (!$course = $DB->get_record('course', array('id' => $courseid))) {
-    print_error('invalidcourseid');
+if (!$course = $DB->get_record('course', ['id' => $courseid])) {
+    throw new moodle_exception('invalidcourseid');
 }
 
 // Security.
@@ -64,7 +65,7 @@ $mform = new ProfileSelectorHtmlEditForm();
 
 if ($mform->is_cancelled()) {
     if ($course->id != SITEID) {
-        redirect(new moodle_url('/course/view.php', array('id' => $courseid)));
+        redirect(new moodle_url('/course/view.php', ['id' => $courseid]));
     } else {
         redirect($CFG->wwwroot.'/index.php');
     }
@@ -73,7 +74,7 @@ if ($mform->is_cancelled()) {
 if ($data = $mform->get_data()) {
     $theblock = new block_profileselectorhtml();
     $i = 1;
-    $rules = $DB->get_records('block_profileselectorhtml_r', array('course' => $courseid, 'blockid' => $blockid));
+    $rules = $DB->get_records('block_profileselectorhtml_r', ['course' => $courseid, 'blockid' => $blockid]);
 
     foreach ($rules as $rule) {
 
@@ -92,7 +93,7 @@ if ($data = $mform->get_data()) {
     }
 
     if ($courseid != SITEID) {
-        redirect(new moodle_url('/course/view.php', array('id' => $course->id)));
+        redirect(new moodle_url('/course/view.php', ['id' => $course->id]));
     } else {
         redirect($CFG->wwwroot.'/index.php');
     }
@@ -101,7 +102,7 @@ if ($data = $mform->get_data()) {
 $PAGE->navbar->add(get_string('pluginname', 'block_profileselectorhtml'), null);
 $PAGE->navbar->add(get_string('editcontent', 'block_profileselectorhtml'), null);
 
-$params = array('sesskey' => sesskey(), 'bui_editid' => $blockid, 'course' => $courseid, 'id' => $id);
+$params = ['sesskey' => sesskey(), 'bui_editid' => $blockid, 'course' => $courseid, 'id' => $id];
 $url = new moodle_url('/blocks/profileselectorhtml/edit.php', $params);
 $PAGE->set_url($url);
 $PAGE->set_title($SITE->fullname);
@@ -122,7 +123,7 @@ $data->course = $courseid;
 if (!empty($theblock->config->lockcontent) && !has_capability('moodle/course:manageactivities', $coursecontext)) {
     echo $OUTPUT->box(get_string('contentislocked', 'block_editablecontenthtml'));
     echo '<br/>';
-    echo $OUTPUT->continue_button(new moodle_url('/course/view.php', array('id' => $courseid)));
+    echo $OUTPUT->continue_button(new moodle_url('/course/view.php', ['id' => $courseid]));
 } else {
     $mform->set_data($data);
     $mform->display();

@@ -15,8 +15,9 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Block instance edition form of the block_profileselectorhtml plugin.
+ *
  * @package   block_profileselectorhtml
- * @category  blocks
  * @author    Wafa Adham (admin@adham.ps)
  * @author    Valery Fremaux (valery.fremaux@gmail.com)
  * @copyright 2012 Valery Fremaux
@@ -28,13 +29,22 @@ defined('MOODLE_INTERNAL') || die();
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 require_once($CFG->dirroot.'/blocks/profileselectorhtml/block_profileselectorhtml.php');
 
+/**
+ * Block profileselectorhtml edit form class.
+ */
 class block_profileselectorhtml_edit_form extends block_edit_form {
 
+    /**
+     * Specific definition.
+     * @param mixed $mform
+     * @SuppressWarnings(PHPMD.ExcessiveMethodLength)
+     */
     protected function specific_definition($mform) {
-        global $COURSE, $DB, $CFG, $PAGE;
+        global $COURSE, $DB, $PAGE;
 
         $PAGE->requires->jquery();
         $PAGE->requires->css('/blocks/profileselectorhtml/js/dhtmlx/dhtmlxAccordion/codebase/skins/dhtmlxaccordion_dhx_web.css');
@@ -46,7 +56,7 @@ class block_profileselectorhtml_edit_form extends block_edit_form {
         $id = $COURSE->id;
         $blockid = optional_param('bui_editid', null, PARAM_INT);
 
-        $rules = $DB->get_records('block_profileselectorhtml_r', array('course' => $id, 'blockid' => $blockid));
+        $rules = $DB->get_records('block_profileselectorhtml_r', ['course' => $id, 'blockid' => $blockid]);
         $rulesarr = array_values($rules);
 
         if ($rc) {
@@ -67,20 +77,20 @@ class block_profileselectorhtml_edit_form extends block_edit_form {
         // Fields for editing HTML block title and contents.
         $mform->addElement('header', 'configheader', get_string('blocksettings', 'block'));
 
-        $userfieldcats = $DB->get_records('user_info_category', array(), 'sortorder');
+        $userfieldcats = $DB->get_records('user_info_category', [], 'sortorder');
 
-        $fieldoptions = array(
+        $fieldoptions = [
             'username' => get_string('username'),
             'institution' => get_string('institution'),
             'department' => get_string('department'),
             'confirmed' => get_string('confirmed'),
             'city' => get_string('city'),
             'country' => get_string('country'),
-            'email' => get_string('email')
-        );
+            'email' => get_string('email'),
+        ];
 
         foreach ($userfieldcats as $cat) {
-            $params = array('categoryid' => $cat->id);
+            $params = ['categoryid' => $cat->id];
             $fieldoptions = $fieldoptions + $DB->get_records_menu('user_info_field', $params, 'sortorder', 'id,name');
         }
 
@@ -103,7 +113,7 @@ class block_profileselectorhtml_edit_form extends block_edit_form {
         $mform->setType('config_lockcontent', PARAM_BOOL);
 
         $button = '<div style="text-align:right;">';
-        $params = array('id' => $id, 'sesskey' => sesskey(), 'bui_editid' => $blockid, 'rc' => ($rulescount + 1));
+        $params = ['id' => $id, 'sesskey' => sesskey(), 'bui_editid' => $blockid, 'rc' => ($rulescount + 1)];
         if ($COURSE->id > SITEID) {
             $newruleurl = new moodle_url('/course/view.php', $params);
         } else if ($PAGE->pagetype == 'my-index') {
@@ -123,12 +133,12 @@ class block_profileselectorhtml_edit_form extends block_edit_form {
 
             $group1[0] = &$mform->createElement('select', 'config_field1_'.$i, '', $fieldoptions);
             $group1[1] = &$mform->createElement('select', 'config_op1_'.$i, '', $fieldopoptions);
-            $group1[2] = &$mform->createElement('text', 'config_value1_'.$i, '', array('size' => 30));
+            $group1[2] = &$mform->createElement('text', 'config_value1_'.$i, '', ['size' => 30]);
             $mform->setType('config_field1_'.$i, PARAM_RAW);
             $mform->setType( 'config_op1_'.$i, PARAM_RAW);
             $mform->setType('config_value1_'.$i, PARAM_RAW);
             $label = get_string('configprofilefield1', 'block_profileselectorhtml');
-            $mform->addGroup($group1, 'group1_'.$i, $label, array('&nbsp;'), false);
+            $mform->addGroup($group1, 'group1_'.$i, $label, ['&nbsp;'], false);
 
             $label = get_string('configprofileop', 'block_profileselectorhtml');
             $mform->addElement('select', 'config_op'.$i, $label, $clauseopoptions);
@@ -136,15 +146,15 @@ class block_profileselectorhtml_edit_form extends block_edit_form {
 
             $group2[0] = &$mform->createElement('select', 'config_field2_'.$i, '', $fieldoptions);
             $group2[1] = &$mform->createElement('select', 'config_op2_'.$i, '', $fieldopoptions);
-            $group2[2] = &$mform->createElement('text', 'config_value2_'.$i, '', array('size' => 30));
+            $group2[2] = &$mform->createElement('text', 'config_value2_'.$i, '', ['size' => 30]);
             $mform->setType('config_field2_'.$i, PARAM_RAW);
             $mform->setType( 'config_op2_'.$i, PARAM_RAW);
             $mform->setType('config_value2_'.$i, PARAM_RAW);
 
             $label = get_string('configprofilefield2', 'block_profileselectorhtml');
-            $mform->addGroup($group2, 'group2_'.$i, $label, array('&nbsp;'), false);
+            $mform->addGroup($group2, 'group2_'.$i, $label, ['&nbsp;'], false);
 
-            $editoroptions = array('maxfiles' => EDITOR_UNLIMITED_FILES, 'noclean' => true, 'text_match' => $this->block->context);
+            $editoroptions = ['maxfiles' => EDITOR_UNLIMITED_FILES, 'noclean' => true, 'text_match' => $this->block->context];
             $label = get_string('configcontentwhenmatch', 'block_profileselectorhtml');
             $mform->addElement('editor', 'config_text_match_'.$i, $label, null, $editoroptions);
             $mform->setType('config_text_match_'.$i, PARAM_RAW);
@@ -156,7 +166,7 @@ class block_profileselectorhtml_edit_form extends block_edit_form {
                 // Note : You may only delete recorded rules.
                 $deletehtml = '<div style="text-align:right;">';
                 $label = get_string('delete', 'block_profileselectorhtml');
-                $params = array('id' => $id, 'bui_editid' => $blockid, 'sesskey' => sesskey(), 'delete' => $rulesarr[$i - 1]->id);
+                $params = ['id' => $id, 'bui_editid' => $blockid, 'sesskey' => sesskey(), 'delete' => $rulesarr[$i - 1]->id];
                 $deleteurl = new moodle_url('/blocks/profileselectorhtml/delete.php', $params);
                 $deletehtml .= '<a href="'.$deleteurl.'">';
                 $deletehtml .= '<input type="button" name="delete" class="btn_del" rule="'.$i.'" value="'.$label.'" />';
@@ -193,8 +203,17 @@ class block_profileselectorhtml_edit_form extends block_edit_form {
 
     }
 
+    /**
+     * Set data.
+     * @param array $defaults
+     * @param array $files
+     * @SuppressWarnings(PHPMD.CyclomaticComplexity)
+     * @SuppressWarnings(PHPMD.NPathComplexity)
+     * @SuppressWarnings(PHPMD.ExcessiveMethodLength)
+     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
+     */
     public function set_data($defaults, &$files = null) {
-        global $COURSE, $DB;
+        global $DB;
 
         $rc = optional_param('rc', null, PARAM_INT);
         $id = optional_param('id', null, PARAM_INT);
@@ -206,7 +225,7 @@ class block_profileselectorhtml_edit_form extends block_edit_form {
             $this->block->config->text_nomatch = '';
         }
 
-        $rules = $DB->get_records('block_profileselectorhtml_r', array('course' => $id, 'blockid' => $blockid));
+        $rules = $DB->get_records('block_profileselectorhtml_r', ['course' => $id, 'blockid' => $blockid]);
         if ($rc) {
                $this->block->config->rulescount = $rc;
         } else if (count($rules) > 0) {
@@ -233,7 +252,7 @@ class block_profileselectorhtml_edit_form extends block_edit_form {
 
             $defaults->config_text_all['text'] = file_prepare_draft_area($draftideditor, $this->block->context->id,
                                                                          'block_profileselectorhtml',
-                                                                         'text_all', 0, array('subdirs' => true), $currenttext);
+                                                                         'text_all', 0, ['subdirs' => true], $currenttext);
             $defaults->config_text_all['itemid'] = $draftideditor;
             $defaults->config_text_all['format'] = @$this->block->config->format;
 
@@ -247,7 +266,7 @@ class block_profileselectorhtml_edit_form extends block_edit_form {
             }
             $defaults->config_text_nomatch['text'] = file_prepare_draft_area($draftideditor, $this->block->context->id,
                                                                              'block_profileselectorhtml',
-                                                                             'text_nomatch', 0, array('subdirs' => true), $currenttext);
+                                                                             'text_nomatch', 0, ['subdirs' => true], $currenttext);
             $defaults->config_text_nomatch['itemid'] = $draftideditor;
             $defaults->config_text_nomatch['format'] = @$this->block->config->format;
 
@@ -261,7 +280,7 @@ class block_profileselectorhtml_edit_form extends block_edit_form {
         }
 
         // Draft file handling for matching (all rules).
-        $rules = $DB->get_records('block_profileselectorhtml_r', array('course' => $id, 'blockid' => $this->block->instance->id));
+        $rules = $DB->get_records('block_profileselectorhtml_r', ['course' => $id, 'blockid' => $this->block->instance->id]);
 
         if ($rules) {
 
@@ -278,7 +297,7 @@ class block_profileselectorhtml_edit_form extends block_edit_form {
                 $ctm = 'config_text_match_'.$i;
                 $defaults->{$ctm}['text'] = file_prepare_draft_area($draftideditor, $this->block->context->id,
                                                                     'block_profileselectorhtml',
-                                                                    'text_match', $i, array('subdirs' => true), $currenttext);
+                                                                    'text_match', $i, ['subdirs' => true], $currenttext);
                 $defaults->{$ctm}['itemid'] = $draftideditor;
                 $defaults->{$ctm}['format'] = @$this->block->config->format;
 

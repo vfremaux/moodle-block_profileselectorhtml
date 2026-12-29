@@ -18,9 +18,9 @@
  * Version details.
  *
  * @package     block_profileselectorhtml
- * @category    blocks
  * @author      valery fremaux (valery.fremaux@gmail.com)
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @copyright 2012 Valery Fremaux
  */
 
 defined('MOODLE_INTERNAL') || die();
@@ -29,34 +29,34 @@ defined('MOODLE_INTERNAL') || die();
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
-$capabilities = array(
+$capabilities = [
 
-    'block/profileselectorhtml:addinstance' => array(
+    'block/profileselectorhtml:addinstance' => [
         'captype' => 'write',
         'contextlevel' => CONTEXT_BLOCK,
-        'legacy' => array(
+        'legacy' => [
             'editingteacher' => CAP_ALLOW,
             'coursecreator' => CAP_ALLOW,
-            'manager' => CAP_ALLOW
-        )
-    ),
+            'manager' => CAP_ALLOW,
+        ],
+    ],
 
-    'block/profileselectorhtml:myaddinstance' => array(
+    'block/profileselectorhtml:myaddinstance' => [
         'captype' => 'write',
         'contextlevel' => CONTEXT_BLOCK,
-        'legacy' => array(
-            'manager' => CAP_ALLOW
-        )
-    ),
+        'legacy' => [
+            'manager' => CAP_ALLOW,
+        ],
+    ],
 
-    'block/profileselectorhtml:editcontent' => array(
+    'block/profileselectorhtml:editcontent' => [
         'captype' => 'write',
         'contextlevel' => CONTEXT_BLOCK,
-        'legacy' => array(
+        'legacy' => [
             'manager' => CAP_ALLOW,
             'teacher' => CAP_ALLOW,
             'coursecreator' => CAP_ALLOW,
-            'editingteacher' => CAP_ALLOW
-        )
-    ),
-);
+            'editingteacher' => CAP_ALLOW,
+        ],
+    ],
+];

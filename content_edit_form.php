@@ -18,7 +18,6 @@
  * Form for editing HTML block instances.
  *
  * @package   block_profileselectorhtml
- * @category  blocks
  * @author    Wafa Adham (admin@adham.ps)
  * @author    Valery Fremaux (valery.fremaux@gmail.com)
  * @copyright 2012 Valery Fremaux
@@ -30,15 +29,22 @@ defined('MOODLE_INTERNAL') || die();
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 require_once($CFG->dirroot.'/blocks/moodleblock.class.php');
 require_once($CFG->dirroot.'/blocks/profileselectorhtml/block_profileselectorhtml.php');
 require_once($CFG->libdir.'/formslib.php');
 
+/**
+ * ProfileSelectorHtmlEditForm class.
+ */
 class ProfileSelectorHtmlEditForm extends moodleform {
 
+    /**
+     * Form definition.
+     */
     protected function definition() {
-        global $COURSE, $DB, $CFG, $PAGE;
+        global $COURSE, $DB, $PAGE;
 
         $mform = $this->_form;
 
@@ -49,8 +55,7 @@ class ProfileSelectorHtmlEditForm extends moodleform {
         $courseid = $COURSE->id;
         $blockid = optional_param('id', null, PARAM_INT);
 
-        $blockcontext = context_block::instance($blockid);
-        $rules = $DB->get_records('block_profileselectorhtml_r', array('course' => $courseid, 'blockid' => $blockid));
+        $rules = $DB->get_records('block_profileselectorhtml_r', ['course' => $courseid, 'blockid' => $blockid]);
 
         if ($rc) {
               $rulescount = $rc;
@@ -74,7 +79,7 @@ class ProfileSelectorHtmlEditForm extends moodleform {
             }
 
             $mform->addElement('hidden', 'ruleid_'.$i);
-            $editoroptions = array('maxfiles' => EDITOR_UNLIMITED_FILES, 'noclean' => true);
+            $editoroptions = ['maxfiles' => EDITOR_UNLIMITED_FILES, 'noclean' => true];
             $label = get_string('configcontentwhenmatch', 'block_profileselectorhtml');
             $label .= '<br><div style="font-weight:bold;">'.$rule->name.'</div>';
             $mform->addElement('editor', 'text_match_'.$i, $label, null, $editoroptions);
@@ -88,19 +93,24 @@ class ProfileSelectorHtmlEditForm extends moodleform {
         $this->add_action_buttons();
     }
 
+    /**
+     * Set data.
+     * @param array $defaults
+     * @param array $files
+     * @SuppressWarnings(PHPMD.UnusedFormalParameter)
+     */
     public function set_data($defaults, &$files = null) {
-        global $COURSE, $DB;
+        global $DB;
 
-        $rc = optional_param('rc', null, PARAM_INT);
         $courseid = optional_param('course', null, PARAM_INT);
         $blockid = optional_param('id', null, PARAM_INT);
 
-        $rules = $DB->get_records('block_profileselectorhtml_r', array('course' => $courseid, 'blockid' => $blockid));
+        $rules = $DB->get_records('block_profileselectorhtml_r', ['course' => $courseid, 'blockid' => $blockid]);
         $blockcontext = context_block::instance($blockid);
         $theblock = new block_profileselectorhtml();
 
         // Draft file handling for matching (all rules).
-        $rules = $DB->get_records('block_profileselectorhtml_r', array('course' => $courseid, 'blockid' => $blockid));
+        $rules = $DB->get_records('block_profileselectorhtml_r', ['course' => $courseid, 'blockid' => $blockid]);
 
         if ($rules) {
             $i = 1;
@@ -120,7 +130,7 @@ class ProfileSelectorHtmlEditForm extends moodleform {
                 }
                 $tm = "text_match_".$i;
                 $defaults->{$tm}['text'] = file_prepare_draft_area($draftideditor, $blockcontext->id, 'block_profileselectorhtml',
-                                                                   'text_match', $i, array('subdirs' => true), $currenttext);
+                                                                   'text_match', $i, ['subdirs' => true], $currenttext);
                 $defaults->{$tm}['itemid'] = $draftideditor;
                 $defaults->{$tm}['format'] = FORMAT_HTML;
                 $i++;
