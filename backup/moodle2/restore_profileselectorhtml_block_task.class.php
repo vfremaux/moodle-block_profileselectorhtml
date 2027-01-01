@@ -39,7 +39,6 @@ require_once($CFG->dirroot.'/blocks/profileselectorhtml/backup/moodle2/restore_p
  * TODO: Finish phpdocs
  */
 class restore_profileselectorhtml_block_task extends restore_block_task {
-
     /**
      * Define my settings.
      */
@@ -96,7 +95,6 @@ class restore_profileselectorhtml_block_task extends restore_block_task {
  * @SuppressWarnings(PHPMD.LongClassName)
  */
 class restore_profileselectorhtml_block_decode_content extends restore_decode_content {
-
     /** @var mixed Temp storage for unserialized configdata. */
     protected $configdata;
 

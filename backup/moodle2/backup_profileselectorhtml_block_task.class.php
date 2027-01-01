@@ -38,7 +38,6 @@ require_once('backup_profileselectorhtml_stepslib.php');
  * TODO: Finish phpdocs
  */
 class backup_profileselectorhtml_block_task extends backup_block_task {
-
     /**
      * Define my settings.
      */

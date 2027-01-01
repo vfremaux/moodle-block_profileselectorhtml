@@ -37,7 +37,6 @@ require_once($CFG->dirroot.'/blocks/profileselectorhtml/block_profileselectorhtm
  * Block profileselectorhtml edit form class.
  */
 class block_profileselectorhtml_edit_form extends block_edit_form {
-
     /**
      * Specific definition.
      * @param mixed $mform
@@ -123,7 +122,6 @@ class block_profileselectorhtml_edit_form extends block_edit_form {
         }
 
         for ($i = 1; $i <= $rulescount + 1; $i++) {
-
             $mform->addElement('header', 'configheader'.$i, get_string('rule', 'block_profileselectorhtml').$i);
             $mform->addElement('hidden', 'ruleid_'.$i);
             $mform->setType('ruleid_'.$i, PARAM_RAW);
@@ -135,7 +133,7 @@ class block_profileselectorhtml_edit_form extends block_edit_form {
             $group1[1] = &$mform->createElement('select', 'config_op1_'.$i, '', $fieldopoptions);
             $group1[2] = &$mform->createElement('text', 'config_value1_'.$i, '', ['size' => 30]);
             $mform->setType('config_field1_'.$i, PARAM_RAW);
-            $mform->setType( 'config_op1_'.$i, PARAM_RAW);
+            $mform->setType('config_op1_'.$i, PARAM_RAW);
             $mform->setType('config_value1_'.$i, PARAM_RAW);
             $label = get_string('configprofilefield1', 'block_profileselectorhtml');
             $mform->addGroup($group1, 'group1_'.$i, $label, ['&nbsp;'], false);
@@ -148,7 +146,7 @@ class block_profileselectorhtml_edit_form extends block_edit_form {
             $group2[1] = &$mform->createElement('select', 'config_op2_'.$i, '', $fieldopoptions);
             $group2[2] = &$mform->createElement('text', 'config_value2_'.$i, '', ['size' => 30]);
             $mform->setType('config_field2_'.$i, PARAM_RAW);
-            $mform->setType( 'config_op2_'.$i, PARAM_RAW);
+            $mform->setType('config_op2_'.$i, PARAM_RAW);
             $mform->setType('config_value2_'.$i, PARAM_RAW);
 
             $label = get_string('configprofilefield2', 'block_profileselectorhtml');
@@ -200,7 +198,6 @@ class block_profileselectorhtml_edit_form extends block_edit_form {
         $label = get_string('configcontentforall', 'block_profileselectorhtml');
         $mform->addElement('editor', 'config_text_all', $label, null, $editoroptions);
         $mform->setType('config_text_all', PARAM_RAW); // XSS is prevented when printing the block contents and serving files.
-
     }
 
     /**
@@ -220,7 +217,7 @@ class block_profileselectorhtml_edit_form extends block_edit_form {
         $blockid = optional_param('bui_editid', null, PARAM_INT);
 
         if (!isset($this->block->config)) {
-            $this->block->config = new StdClass;
+            $this->block->config = new StdClass();
             $this->block->config->text_all = '';
             $this->block->config->text_nomatch = '';
         }
@@ -240,7 +237,6 @@ class block_profileselectorhtml_edit_form extends block_edit_form {
 
         // Handle now (text_all , text_notmatch) they are stored in the config.
         if (!empty($this->block->config) && is_object($this->block->config)) {
-
             // Draft file handling for all.
             $textall = $this->block->config->text_all;
             $draftideditor = file_get_submitted_draft_itemid('config_text_all');
@@ -250,9 +246,15 @@ class block_profileselectorhtml_edit_form extends block_edit_form {
                 $currenttext = $textall;
             }
 
-            $defaults->config_text_all['text'] = file_prepare_draft_area($draftideditor, $this->block->context->id,
-                                                                         'block_profileselectorhtml',
-                                                                         'text_all', 0, ['subdirs' => true], $currenttext);
+            $defaults->config_text_all['text'] = file_prepare_draft_area(
+                $draftideditor,
+                $this->block->context->id,
+                'block_profileselectorhtml',
+                'text_all',
+                0,
+                ['subdirs' => true],
+                $currenttext
+            );
             $defaults->config_text_all['itemid'] = $draftideditor;
             $defaults->config_text_all['format'] = @$this->block->config->format;
 
@@ -264,9 +266,15 @@ class block_profileselectorhtml_edit_form extends block_edit_form {
             } else {
                 $currenttext = $textnomatch;
             }
-            $defaults->config_text_nomatch['text'] = file_prepare_draft_area($draftideditor, $this->block->context->id,
-                                                                             'block_profileselectorhtml',
-                                                                             'text_nomatch', 0, ['subdirs' => true], $currenttext);
+            $defaults->config_text_nomatch['text'] = file_prepare_draft_area(
+                $draftideditor,
+                $this->block->context->id,
+                'block_profileselectorhtml',
+                'text_nomatch',
+                0,
+                ['subdirs' => true],
+                $currenttext
+            );
             $defaults->config_text_nomatch['itemid'] = $draftideditor;
             $defaults->config_text_nomatch['format'] = @$this->block->config->format;
 
@@ -283,7 +291,6 @@ class block_profileselectorhtml_edit_form extends block_edit_form {
         $rules = $DB->get_records('block_profileselectorhtml_r', ['course' => $id, 'blockid' => $this->block->instance->id]);
 
         if ($rules) {
-
             $i = 1;
 
             foreach ($rules as $rule) {
@@ -295,9 +302,15 @@ class block_profileselectorhtml_edit_form extends block_edit_form {
                     $currenttext = $textmatch;
                 }
                 $ctm = 'config_text_match_'.$i;
-                $defaults->{$ctm}['text'] = file_prepare_draft_area($draftideditor, $this->block->context->id,
-                                                                    'block_profileselectorhtml',
-                                                                    'text_match', $i, ['subdirs' => true], $currenttext);
+                $defaults->{$ctm}['text'] = file_prepare_draft_area(
+                    $draftideditor,
+                    $this->block->context->id,
+                    'block_profileselectorhtml',
+                    'text_match',
+                    $i,
+                    ['subdirs' => true],
+                    $currenttext
+                );
                 $defaults->{$ctm}['itemid'] = $draftideditor;
                 $defaults->{$ctm}['format'] = @$this->block->config->format;
 
@@ -356,7 +369,7 @@ class block_profileselectorhtml_edit_form extends block_edit_form {
         parent::set_data($defaults);
 
         // Restore $text in each.
-        $this->block->config = new StdClass;
+        $this->block->config = new StdClass();
         $this->block->config->text_all = $textall;
         $this->block->config->text_nomatch = $textnomatch;
 

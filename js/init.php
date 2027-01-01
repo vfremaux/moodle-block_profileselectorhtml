@@ -84,4 +84,3 @@ if(confirm(\''.get_string('confirm_delete', 'block_profileselectorhtml').'\')){
 });';
 
 echo '});';
-

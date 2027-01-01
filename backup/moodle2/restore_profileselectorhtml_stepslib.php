@@ -33,7 +33,6 @@
  * @SuppressWarnings(PHPMD.LongClassName)
  */
 class restore_profileselectorhtml_block_structure_step extends restore_structure_step {
-
     /**
      * Define structure.
      * @return mixed

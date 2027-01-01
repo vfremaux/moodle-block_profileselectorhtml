@@ -38,7 +38,6 @@ require_once($CFG->dirroot.'/lib/filelib.php');
  * @SuppressWarnings(PHPMD.BooleanArgumentFlag)
  */
 class block_profileselectorhtml extends block_base {
-
     /**
      * Standard initialization.
      */
@@ -117,7 +116,7 @@ class block_profileselectorhtml extends block_base {
             return '';
         }
 
-        $filteropt = new stdClass;
+        $filteropt = new stdClass();
         $filteropt->overflowdiv = true;
         if ($this->content_is_trusted()) {
             // Fancy html allowed only on course, category and system blocks.
@@ -128,17 +127,28 @@ class block_profileselectorhtml extends block_base {
         $coursecontext = context_course::instance($COURSE->id);
         $streditcontent = get_string('editcontent', 'block_profileselectorhtml');
 
-        $this->content = new stdClass;
+        $this->content = new stdClass();
 
         if (!isset($this->config)) {
-            $this->config = new StdClass;
+            $this->config = new StdClass();
         }
 
-        $this->config->text_all = file_rewrite_pluginfile_urls(@$this->config->text_all, 'pluginfile.php', $this->context->id,
-                                                               'block_profileselectorhtml', 'text_all', null);
-        $this->config->text_nomatch = file_rewrite_pluginfile_urls(@$this->config->text_nomatch, 'pluginfile.php',
-                                                                   $this->context->id, 'block_profileselectorhtml',
-                                                                   'text_nomatch', null);
+        $this->config->text_all = file_rewrite_pluginfile_urls(
+            @$this->config->text_all,
+            'pluginfile.php',
+            $this->context->id,
+            'block_profileselectorhtml',
+            'text_all',
+            null
+        );
+        $this->config->text_nomatch = file_rewrite_pluginfile_urls(
+            @$this->config->text_nomatch,
+            'pluginfile.php',
+            $this->context->id,
+            'block_profileselectorhtml',
+            'text_nomatch',
+            null
+        );
         $this->content->text = !empty($this->config->text_all) ? format_text($this->config->text_all, FORMAT_HTML, $filteropt) : '';
 
         // Now we add the matching rules text.
@@ -151,24 +161,37 @@ class block_profileselectorhtml extends block_base {
                 $res = self::check_rule_match($rule);
 
                 if (@$res) {
-                    $matchcount ++;
-                    $rule->text_match = file_rewrite_pluginfile_urls($rule->text_match, 'pluginfile.php', $this->context->id,
-                                                                     'block_profileselectorhtml', 'text_match', $matchcount);
+                    $matchcount++;
+                    $rule->text_match = file_rewrite_pluginfile_urls(
+                        $rule->text_match,
+                        'pluginfile.php',
+                        $this->context->id,
+                        'block_profileselectorhtml',
+                        'text_match',
+                        $matchcount
+                    );
                     $this->content->text .= format_text(@$rule->text_match, FORMAT_HTML, $filteropt);
                 }
             }
 
-            if (((has_capability('moodle/course:manageactivities', $coursecontext)) ||
+            if (
+                ((has_capability('moodle/course:manageactivities', $coursecontext)) ||
                     (has_capability('block/profileselectorhtml:editcontent', $blockcontext) &&
-                            !@$this->config->lockcontent)) && $matchcount > 0) {
+                            !@$this->config->lockcontent)) && $matchcount > 0
+            ) {
                 $params = ['sesskey' => sesskey(), 'id' => $this->instance->id, 'course' => $COURSE->id];
                 $editcontenturl = new moodle_url('/blocks/profileselectorhtml/edit.php', $params);
                 $this->content->footer = ' <a href="'.$editcontenturl.'">'.$streditcontent.'</a>';
             }
             if (!$res) {
-                $this->config->text_nomatch = file_rewrite_pluginfile_urls($this->config->text_nomatch, 'pluginfile.php',
-                                                                           $this->context->id, 'block_profileselectorhtml',
-                                                                           'text_nomatch', null);
+                $this->config->text_nomatch = file_rewrite_pluginfile_urls(
+                    $this->config->text_nomatch,
+                    'pluginfile.php',
+                    $this->context->id,
+                    'block_profileselectorhtml',
+                    'text_nomatch',
+                    null
+                );
                 $this->content->text .= format_text(@$this->config->text_nomatch, FORMAT_HTML, $filteropt);
             }
         }
@@ -191,7 +214,6 @@ class block_profileselectorhtml extends block_base {
         // Store the rules.
 
         for ($i = 1; $i <= optional_param('rc', 1, PARAM_INT); $i++) {
-
             $rule = new stdClass();
 
             $rulename = 'rulename'.$i;
@@ -223,9 +245,15 @@ class block_profileselectorhtml extends block_base {
             $rule->value2 = $data->{$value2};
 
             $textmatch = 'text_match_'.$i;
-            $rule->text_match = file_save_draft_area_files($data->{$textmatch}['itemid'], $this->context->id,
-                                                           'block_profileselectorhtml', 'text_match', $i, ['subdirs' => true],
-                                                           $data->{$textmatch}['text']);
+            $rule->text_match = file_save_draft_area_files(
+                $data->{$textmatch}['itemid'],
+                $this->context->id,
+                'block_profileselectorhtml',
+                'text_match',
+                $i,
+                ['subdirs' => true],
+                $data->{$textmatch}['text']
+            );
 
             $rule->course = $COURSE->id;
             $rule->blockid = $this->instance->id;
@@ -233,14 +261,26 @@ class block_profileselectorhtml extends block_base {
             $DB->insert_record('block_profileselectorhtml_r', $rule);
         }
 
-        $config->text_all = file_save_draft_area_files($data->text_all['itemid'], $this->context->id,
-                                                       'block_profileselectorhtml', 'text_all', 0,
-                                                       ['subdirs' => true], $data->text_all['text']);
+        $config->text_all = file_save_draft_area_files(
+            $data->text_all['itemid'],
+            $this->context->id,
+            'block_profileselectorhtml',
+            'text_all',
+            0,
+            ['subdirs' => true],
+            $data->text_all['text']
+        );
         $config->format_text_all = (!isset($data->text_all['format'])) ? FORMAT_MOODLE : $data->text_all['format'];
 
-        $config->text_nomatch = file_save_draft_area_files($data->text_nomatch['itemid'], $this->context->id,
-                                                           'block_profileselectorhtml', 'text_nomatch', 0,
-                                                           ['subdirs' => true], $data->text_nomatch['text']);
+        $config->text_nomatch = file_save_draft_area_files(
+            $data->text_nomatch['itemid'],
+            $this->context->id,
+            'block_profileselectorhtml',
+            'text_nomatch',
+            0,
+            ['subdirs' => true],
+            $data->text_nomatch['text']
+        );
         $config->format_text_nomatch = (!isset($data->text_nomatch['format'])) ? FORMAT_MOODLE : $data->text_nomatch['format'];
 
         parent::instance_config_save($config, $nolongerused);
@@ -297,7 +337,6 @@ class block_profileselectorhtml extends block_base {
         block_profileselectorhtml_eval($expr, $inputs, $res1);
 
         if (!empty($rule->op)) {
-
             if (!empty($rule->field2)) {
                 if (is_numeric($rule->field2) && $rule->field2 > 0) {
                     $params = ['fieldid' => $rule->field2, 'userid' => $USER->id];

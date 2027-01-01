@@ -77,7 +77,6 @@ if ($data = $mform->get_data()) {
     $rules = $DB->get_records('block_profileselectorhtml_r', ['course' => $courseid, 'blockid' => $blockid]);
 
     foreach ($rules as $rule) {
-
         $res = $theblock->check_rule_match($rule);
         if (!$res) {
             continue;
@@ -85,8 +84,15 @@ if ($data = $mform->get_data()) {
 
         $tm = 'text_match_'.$i;
         $draftideditor = file_get_submitted_draft_itemid($tm);
-        $rule->text_match  = file_save_draft_area_files($draftideditor, $blockcontext->id, 'block_profileselectorhtml',
-                                                        'text_match', $i, null, $data->{$tm}['text']);
+        $rule->text_match  = file_save_draft_area_files(
+            $draftideditor,
+            $blockcontext->id,
+            'block_profileselectorhtml',
+            'text_match',
+            $i,
+            null,
+            $data->{$tm}['text']
+        );
         $DB->update_record('block_profileselectorhtml_r', $rule);
 
         $i++;

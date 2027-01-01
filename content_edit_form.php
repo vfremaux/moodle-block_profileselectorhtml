@@ -39,7 +39,6 @@ require_once($CFG->libdir.'/formslib.php');
  * ProfileSelectorHtmlEditForm class.
  */
 class ProfileSelectorHtmlEditForm extends moodleform {
-
     /**
      * Form definition.
      */
@@ -72,7 +71,6 @@ class ProfileSelectorHtmlEditForm extends moodleform {
         $i = 1;
 
         foreach ($rules as $rule) {
-
             $res = $theblock->check_rule_match($rule);
             if (!$res) {
                 continue;
@@ -115,7 +113,6 @@ class ProfileSelectorHtmlEditForm extends moodleform {
         if ($rules) {
             $i = 1;
             foreach ($rules as $rule) {
-
                 $res = $theblock->check_rule_match($rule);
                 if (!$res) {
                     continue;
@@ -129,8 +126,15 @@ class ProfileSelectorHtmlEditForm extends moodleform {
                     $currenttext = $textmatch;
                 }
                 $tm = "text_match_".$i;
-                $defaults->{$tm}['text'] = file_prepare_draft_area($draftideditor, $blockcontext->id, 'block_profileselectorhtml',
-                                                                   'text_match', $i, ['subdirs' => true], $currenttext);
+                $defaults->{$tm}['text'] = file_prepare_draft_area(
+                    $draftideditor,
+                    $blockcontext->id,
+                    'block_profileselectorhtml',
+                    'text_match',
+                    $i,
+                    ['subdirs' => true],
+                    $currenttext
+                );
                 $defaults->{$tm}['itemid'] = $draftideditor;
                 $defaults->{$tm}['format'] = FORMAT_HTML;
                 $i++;

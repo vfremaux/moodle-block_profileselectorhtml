@@ -47,4 +47,3 @@ require_capability('block/profileselectorhtml:editcontent', $blockcontext);
 $DB->delete_records('block_profileselectorhtml_r', ['id' => $deleteid]);
 
 redirect(new moodle_url('/course/view.php', ['id' => $cid, 'sesskey' => sesskey(), 'bui_editid' => $blockid]));
-

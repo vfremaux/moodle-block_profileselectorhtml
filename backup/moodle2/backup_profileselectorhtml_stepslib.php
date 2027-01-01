@@ -33,7 +33,6 @@
  * @SuppressWarnings(PHPMD.LongClassName)
  */
 class backup_profileselectorhtml_block_structure_step extends backup_block_structure_step {
-
     /**
      * Define structure.
      * @return mixed
